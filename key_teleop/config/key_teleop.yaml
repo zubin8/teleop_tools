@@ -1,5 +1,9 @@
 key_teleop:
   ros__parameters:
     forward_rate : 0.8
-    backward_rate: 0.5
-    rotation_rate: 1.0
+    backward_rate: 0.8
+    rotation_rate: 0.2
+    # Seconds a key stays active after the last keystroke. Keep this above the
+    # keyboard auto-repeat start delay (check with: xset q | grep -A1 'auto repeat delay')
+    # to avoid the held-key jerk. Lower it if stop-on-release feels too slow.
+    key_timeout: 1.0

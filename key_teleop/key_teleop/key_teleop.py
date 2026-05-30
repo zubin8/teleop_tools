@@ -140,6 +140,11 @@ class SimpleKeyTeleop(Node):
         self._forward_rate = self.declare_parameter('forward_rate', 0.8).value
         self._backward_rate = self.declare_parameter('backward_rate', 0.5).value
         self._rotation_rate = self.declare_parameter('rotation_rate', 1.0).value
+        # How long a key stays "active" after the last keystroke. Must exceed the
+        # terminal's keyboard auto-repeat start delay (often ~0.5 s), otherwise a
+        # held key momentarily decays to zero before repeats stream in, causing a
+        # jerk in the servo/steering output.
+        self._key_timeout = self.declare_parameter('key_timeout', 1.0).value
         self._last_pressed = {}
         self._angular = 0
         self._linear = 0
@@ -185,7 +190,7 @@ class SimpleKeyTeleop(Node):
         now = self.get_clock().now()
         keys = []
         for a in self._last_pressed:
-            if now - self._last_pressed[a] < Duration(seconds=0.4):
+            if now - self._last_pressed[a] < Duration(seconds=self._key_timeout):
                 keys.append(a)
         linear = 0.0
         angular = 0.0
